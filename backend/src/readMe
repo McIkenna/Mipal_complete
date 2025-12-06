@@ -1,0 +1,40 @@
+
+# !!!Important information when running the project!!!
+# Make sure to activate the virtual environment before running the project.
+# 1. Make sure you have Docker installed on your machine.
+# 3. Make sure you have Python 3.8 or higher installed on your machine.
+# 4. Run the following commands to set up the project.
+    # 1. install requirements: pip install -r requirements.txt
+    # 2. docker-compose -f docker-compose.yml up -d  -- This command will start the Docker containers in detached mode.
+    # 3. uvicorn main:app -- This command will start the Uvicorn server to send requests.
+# 5. Make sure to stop the Docker containers when you are done using the project.
+# 6. You can stop the Docker containers by running the following command:
+    # docker-compose down  ---This command will stop.
+# 7. Important Apis:
+#     2. /sales_records - This API will get data from the database.
+#     3. /top_selling_products - This API will get the top selling products from the database.
+#     4. /buyer_trends - This API will get the information on buyer searches and customer reviews from the database.
+#     4. /predict_sales_per_product - This API will predict the sales per product.
+#     5. /top_predicted_sales - This API will get the top predicted sales from the database.
+
+#start and Build
+docker-compose up --build
+# start Docker
+docker-compose -f docker-compose.yml up -d
+
+
+#stop Docker
+docker-compose down
+
+#Stop and remove image
+docker-compose down --rmi all
+
+#Remove docker volume
+docker volume prune
+
+
+# Insert Data to Database
+python3 load_csv.py
+
+#Start Uvicorn server - websever to send request
+uvicorn main:app

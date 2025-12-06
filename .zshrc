@@ -1,0 +1,3 @@
+export TF_CPP_MIN_LOG_LEVEL=2
+export XLA_FLAGS=--xla_cpu_use_x2apic=false
+export MKL_ENABLE_INSTRUCTIONS=SSE4_2

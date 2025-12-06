@@ -1,0 +1,48 @@
+version: '3.8'
+networks:
+  mipal_network:
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DATABASE}
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - 5432:5432
+    networks:
+      - mipal_network
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PG_ADMIN_USER}
+      - PGADMIN_DEFAULT_PASSWORD=${PG_ADMIN_PASSWORD}
+    ports:
+      - 5050:80
+    depends_on:
+      - postgres
+    networks:
+      - mipal_network
+  
+  mipalapp:
+    container_name: mipalapp
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    volumes: 
+      - .:/src
+    ports:
+      - 8000:8000
+    depends_on:
+      - postgres
+    networks:
+      - mipal_network
+    restart: unless-stopped
+    command: python3 load_csv.py

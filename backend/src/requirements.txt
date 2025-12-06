@@ -1,0 +1,11 @@
+psycopg2-binary
+sqlalchemy
+pydantic
+fastapi
+uvicorn
+nltk
+pyspark
+pandas
+numpy
+tensorflow
+scikit-learn
